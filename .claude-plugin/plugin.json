@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "propuesta-method",
+  "description": "Agentes para armar propuestas y licitaciones B2B: del levantamiento de necesidades al control final antes de enviar.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Enzo Sacin"
+  },
+  "repository": "https://github.com/EnzoSacinRuiz/propuesta-method",
+  "license": "MIT",
+  "keywords": [
+    "propuestas",
+    "licitaciones",
+    "tdr",
+    "b2b",
+    "costeo"
+  ]
+}
