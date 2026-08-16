@@ -45,7 +45,7 @@ lo decodificado, que es el caso donde ese agente trabaja mejor.
 Tres reglas de traspaso, y ninguna es opcional:
 
 1. **La columna "Recibe" se toma literal.** El artefacto del paso anterior pasa entero, tal como salió, sin resumir y sin reordenar.
-2. **Íntegro incluye el gate.** Cada agente cierra con un conteo propio; ese conteo es parte de su artefacto y viaja con él. Un traspaso que deja el gate atrás obliga al `preflight` a escribir `sin gate de origen`, que es el literal con el que declara que la verificación heredada nunca ocurrió.
+2. **Íntegro incluye el gate:** el conteo con que cada agente cierra es parte de su artefacto y viaja con él. Qué cuenta como traspaso íntegro y qué pasa si el gate se pierde está definido en `core/orquestador.md`, en "El verbo: pegar, no resumir" — se lee ahí, no se reescribe acá.
 3. **Los insumos del paso 1 no se quedan en el paso 1.** Las notas, la presentación del concepto y los datos operativos crudos del brief acompañan la cadena: el `costeador` los necesita para reconciliar cantidades, y el `preflight` para cruzar lo prometido contra los recursos.
 
 ---
