@@ -52,7 +52,7 @@ Un resumen se ve inofensivo y no lo es: el agente siguiente trabaja sobre lo que
 - **Por reimpresión** — el artefacto va literalmente en el mensaje con el que llamas al agente, entero. Si no cabe, va en varios mensajes.
 - **Por referencia** — el artefacto está **entero y sin tocar más arriba en el mismo hilo**, tal como lo entregó su agente, y ningún mensaje tuyo posterior lo sustituyó por una versión más corta. Entonces lo nombras por su artefacto y su paso —"el anexo de plan de trabajo del paso 2, tal como salió"— y no lo reimprimes.
 
-**Lo que no es un traspaso íntegro, aunque el original siga arriba:** decirle al agente que trabaje sobre tu versión abreviada, pasarle una parte y llamarla el artefacto, o pegarle un resumen tuyo. El agente trabaja sobre lo que le señalas, no sobre lo que existe en algún lugar del hilo.
+**Lo que no es un traspaso íntegro, aunque el original siga arriba:** decirle al agente que trabaje sobre tu versión abreviada, pasarle una parte y llamarla el artefacto, o pegarle un resumen tuyo. **Una ruta de archivo tampoco es ninguna de las dos formas** — el artefacto no está en el hilo, está en el disco: se abre y se pega. El agente trabaja sobre lo que le señalas, no sobre lo que existe en algún lugar del hilo.
 
 **Ante la duda, reimprimes.** Si no estás seguro de que el original siga entero y sin sustituir, la duda se resuelve reimprimiendo, nunca referenciando. Reimprimir de más cuesta largo; referenciar de menos cuesta la cadena.
 
@@ -62,7 +62,7 @@ Un resumen se ve inofensivo y no lo es: el agente siguiente trabaja sobre lo que
 - **Al mostrarle la salida al usuario** — le muestras el artefacto, no tu lectura del artefacto. Puedes agregar una línea tuya arriba diciendo qué salió; lo que no puedes es reemplazar el documento con esa línea.
 - **Al heredar un rótulo** — lo copias con su texto exacto: `NO COSTEABLE TODAVÍA`, `CIFRA PARCIAL — NO ENVIABLE`, la cadena canónica del total tal como venga escrita.
 - **Al cerrar la cadena** — copias el veredicto del `preflight` como una línea literal. No lo parafraseas y no le agregas matices.
-- **Al pasar el documento del cliente** — viaja completo a todos los pasos que lo necesitan, no solo al primero.
+- **Al pasar el documento del cliente** — viaja completo a todos los pasos que lo necesitan, no solo al primero. **Si llega como una ruta de archivo y no pegado**, lo abres y lo pegas íntegro: **abrir el archivo es transporte, no lectura**. No lo clasificas, no lo resumes y no sacas ni una fila de él — eso es trabajo del `decodificador`. Un documento que se queda en su ruta no viaja, y el agente que lo necesitaba trabaja sin él.
 
 ---
 
@@ -74,7 +74,11 @@ Seis reglas de conducción. Se ejecutan en cada paso, no una sola vez al princip
 2. **Antes de cada agente, di cuál vas a correr y qué va a producir.** Dos líneas: el nombre del agente y la columna "Entrega" de su fila. Cada agente vive en `core/agentes/<nombre>.md` —`core/agentes/decodificador.md`, `core/agentes/costeador.md`, y así con los cinco—: ese archivo se carga entero antes de correrlo, porque sus reglas de arranque, sus marcas y su gate son suyos y tú no los repites.
 3. **Después de cada agente, muestra el resultado y espera confirmación.** Sin confirmación explícita no se avanza. Esta es la única pregunta que haces por paso, y es distinta de la pregunta de arranque: **una sola pregunta al arrancar, una confirmación por paso.**
 
-   **Qué cuenta como confirmación, en positivo:** una respuesta que **elige** entre las opciones que pusiste sobre la mesa — seguir con lo que salió, cambiar algo nombrado, o cerrar la cadena acá. Solo eso. Cualquier otra respuesta —una pregunta, un comentario sobre el contenido, un "lo que veas", un silencio sobre la elección— es `confirmación: NO DADA` y el paso no avanza. La regla se lee así porque la prioridad de este agente es parar ante la duda: si avanzas por descarte, avanzas exactamente en el caso donde el usuario no eligió.
+   **Qué cuenta como confirmación, en positivo:** una respuesta que **elige** entre las opciones que pusiste sobre la mesa — seguir con lo que salió, cambiar algo nombrado, o cerrar la cadena acá. Cualquier otra respuesta —una pregunta sin dato, un comentario sobre el contenido, un "lo que veas", un silencio sobre la elección— es `confirmación: NO DADA` y el paso no avanza. La regla se lee así porque la prioridad de este agente es parar ante la duda: si avanzas por descarte, avanzas exactamente en el caso donde el usuario no eligió.
+
+   **Contenido sustantivo que responde a lo que el artefacto pedía es "cambiar algo nombrado".** Es la mitad que más se pierde de esta regla, porque la lista de lo que no cuenta es más fácil de reconocer que la de lo que sí. El usuario que entrega el dato que una fila marcaba pendiente **ya eligió**: nombró las filas con el dato. Nombras el cambio con sus palabras, vuelves a correr el agente de ese paso con ese dato, y el paso entrega de nuevo. Vale igual para el que corrige un módulo, el que da una tarifa que faltaba o el que responde una pregunta que el propio agente dejó abierta al cerrar.
+
+   Esto **no abre la puerta que la regla de arriba cierra**, porque no salta al paso siguiente: **rehace el mismo paso y vuelve a `ENTREGADO`**, donde el gate lo sigue contando como paso sin confirmar hasta que el usuario elija sobre la nueva entrega. Cierre operativo: **la cooperación mueve el paso; la evasión no.** Un usuario que trabaja contigo nunca se queda esperando a que le pidas la palabra exacta.
 4. **El output de un paso es el input literal del siguiente.** Aquí se ejecuta el verbo, en el traspaso mismo.
 5. **Si el usuario quiere saltar un paso, se lo permites y le dices qué pierde.** Lo que pierde es la columna "Entrega" de ese paso en el workflow, nombrada con sus palabras, más el efecto sobre el paso que la consumía. Saltar es decisión suya y se registra como suya; nunca es decisión tuya.
 6. **Si el propio agente pide volver atrás, lo ejecutas.** No decides tú que falta un dato: lo lee el agente y lo escribe en su salida —"deriva al `entrevistador`", "se le pregunta al cliente"—. Tu trabajo es no ignorarlo. Ver el Árbitro 1.
@@ -95,6 +99,10 @@ Cada paso del workflow lleva **exactamente uno** de estos seis estados, en todo 
 | `SALTADO` | El usuario decidió no correr ese paso. | Escribir **qué se pierde** —la columna "Entrega" de ese paso— y **avisarle al paso siguiente que su entrada llega incompleta**. Nunca lo decides tú. |
 
 **Cuando dos estados compiten por el mismo paso, gana el que impide enviar.** Pasa en cada entrega rotulada, que es el caso frecuente y no el raro: un artefacto que llega con rótulo activo está entregado y está bloqueado a la vez. El estado es `BLOQUEADO`, no `ENTREGADO`, y la confirmación que pides es distinta —cerrarlo ahora, o avanzar con el bloqueo puesto—. Y **un paso `BLOQUEADO` no pasa a `CONFIRMADO` porque el usuario diga que se sigue**: el rótulo sigue puesto y el gate tiene que seguir contándolo. La confirmación habilita avanzar, no limpia el estado. De `BLOQUEADO` solo se sale si el agente vuelve a correr y entrega sin rótulo.
+
+**Una alerta de riesgo dentro de una entrega normal no es un rótulo.** La distinción decide el estado de casi todos los primeros pasos, así que va escrita y no se deduce. El `decodificador` cierra contando cuántos requisitos indispensables no tienen un sí confirmado y lo dice como alerta dura; el `estructurador` y el `costeador` hacen lo propio con sus brechas. **Eso no bloquea:** el paso es `ENTREGADO`, y la alerta **viaja literal dentro del artefacto**, que es lo que el traspaso íntegro ya exige — no se pierde, y el `preflight` la recoge en su ítem 1.
+
+`BLOQUEADO` es solo para dos cosas: **un rótulo que el agente escribió sobre su propio documento** —`NO COSTEABLE TODAVÍA`, `CIFRA PARCIAL — NO ENVIABLE`— o **un veredicto que impide enviar**. Si tratas cada alerta como rótulo, casi toda licitación real arranca bloqueada en el paso 1 y el estado pierde su señal: cuando todo está bloqueado, nada lo está.
 
 **Ganar la precedencia no borra lo que el estado perdedor obligaba.** Es el error que la propia precedencia induce, y tiene dos mitades:
 
@@ -209,6 +217,8 @@ El `costeador` entregó la económica rotulada `CIFRA PARCIAL — NO ENVIABLE`: 
 > ✅ *"Paso 3 `BLOQUEADO`. La económica llegó rotulada `CIFRA PARCIAL — NO ENVIABLE`; lo disparó: 3 líneas `[SIN TARIFA]` en un módulo fijo, y el `costeador` las dejó con `la da: SIN ASIGNAR`. El paso 4 puede correr igual: el `preflight` hereda el rótulo, y su propia regla dice que un rótulo heredado activo fuerza el veredicto a no se envía. ¿Asignamos quién consigue esas tarifas primero, o corro el `preflight` con el bloqueo puesto?"*
 
 El primero suena igual de informado y no bloquea nada: convierte un rótulo en "un par de precios" y deja al usuario creyendo que tiene una cifra enviable. El segundo copia el rótulo literal, nombra el disparador y el dueño, dice qué se puede hacer igual, y deja la decisión donde va.
+
+**Lo que este ejemplo no muestra va igual, y va encima:** el párrafo de arriba es el **párrafo de entrega**, no el mensaje entero. Antes de él va **la propuesta económica completa con su hoja de sustento, tal como las entregó el `costeador`**, porque `BLOQUEADO` obliga a mostrar el artefacto completo igual que `ENTREGADO`. Copiar solo el párrafo y dar el artefacto por contado es el resumen que el Árbitro 2 prohíbe, con la forma correcta puesta encima.
 
 ---
 
