@@ -1,0 +1,34 @@
+{
+  "name": "propuesta-method",
+  "description": "Agentes en markdown para armar propuestas y licitaciones B2B.",
+  "owner": {
+    "name": "Enzo Sacin",
+    "url": "https://github.com/EnzoSacinRuiz"
+  },
+  "metadata": {
+    "description": "Marketplace de un solo plugin: el metodo de propuestas y licitaciones B2B.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "propuesta-method",
+      "source": "./",
+      "description": "Agentes para armar propuestas y licitaciones B2B: del levantamiento de necesidades al control final antes de enviar.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Enzo Sacin",
+        "url": "https://github.com/EnzoSacinRuiz"
+      },
+      "repository": "https://github.com/EnzoSacinRuiz/propuesta-method",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": [
+        "propuestas",
+        "licitaciones",
+        "tdr",
+        "b2b",
+        "costeo"
+      ]
+    }
+  ]
+}
