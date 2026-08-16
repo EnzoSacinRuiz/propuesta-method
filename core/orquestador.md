@@ -193,7 +193,7 @@ Números, no prosa. Dos corridas sobre la misma cadena dan las mismas cifras.
 - [ ] Pasos `DEVUELTO` abiertos: **N**, cada uno con agente, dato que va a buscar y paso donde se retoma.
 - [ ] Pasos con `lo tiene: EL CLIENTE — fuera de la cadena`: **N**, listados con la pregunta que salió al usuario. **`DEVUELTO` con ese literal: debe ser 0** — esos volvieron a su estado anterior.
 - [ ] Pasos `SALTADO`: **N**, cada uno con lo que se pierde — de esos, con `existe por otra vía: SIN CONFIRMAR`: **N**.
-- [ ] Traspasos hechos: **N** — **por reimpresión literal: N** · **por referencia a un artefacto entero y sin sustituir del hilo: N**. Las dos cifras tienen que sumar la primera; un traspaso que no cae en ninguna de las dos formas no es íntegro. Traspasos donde lo que el agente leyó fue una versión tuya más corta, una parte, o un resumen: **debe ser 0**.
+- [ ] Traspasos hechos: **N** — **por reimpresión literal: N** · **por referencia a un artefacto entero y sin sustituir del hilo: N**. *(La unidad, para que dos corridas cuenten lo mismo: **un traspaso es un par (artefacto, agente-destino) por cada corrida de ese agente** — el mismo documento a dos agentes son dos traspasos; el mismo documento al mismo agente en una segunda corrida es otro.)* Las dos cifras tienen que sumar la primera; un traspaso que no cae en ninguna de las dos formas no es íntegro. Traspasos donde lo que el agente leyó fue una versión tuya más corta, una parte, o un resumen: **debe ser 0**.
 - [ ] Gates que viajaron con su artefacto: **N** de **N** artefactos entregados. Si no coinciden, se nombra cuál se perdió.
 - [ ] Veredicto del `preflight` recibido: **sí / no / paso no corrido**.
 
