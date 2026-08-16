@@ -1,0 +1,9 @@
+.DS_Store
+*.log
+.env
+.env.*
+node_modules/
+
+# La lista de terminos privados nunca se publica: publicarla seria filtrar
+# exactamente lo que el chequeo existe para proteger.
+.terminos-privados
