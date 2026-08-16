@@ -229,7 +229,9 @@ Para el ítem 8, cruza lo prometido contra el anexo de plan de trabajo y contra 
 
 **Aquí se ejecuta la regla del cruce por tercera vez, y es la única de las tres donde las dos fuentes son documentos propios.** Se resuelve igual: las dos al lado, la diferencia escrita.
 
-**Aquí se ejecuta la regla de comprobación sobre el dinero, pero sin recontar:** comprueba que la **hoja de sustento existe** y que el gate del `costeador` llegó escrito. No recuentes sus marcas de origen — eso ya lo contó él. Si la hoja no llegó, el sub-ítem va `NO VERIFICABLE`, no `CUMPLE`.
+**Aquí se ejecuta la regla de comprobación sobre el dinero, pero sin recontar:** comprueba que la **hoja de sustento existe** y que el gate del `costeador` llegó escrito. No recuentes sus marcas de origen — eso ya lo contó él.
+
+**El ítem 7 lleva un solo estado, y el sub-ítem de la hoja de sustento no compite como estado.** Es el mismo desempate del ítem 9, y existe por la misma razón: si el chequeo principal —la estructura de costos contra la exigida— cumple pero la hoja no llegó, **el ítem no es `CUMPLE`**. Gana siempre el más bloqueante, en este orden: **`NO CUMPLE` > `NO VERIFICABLE` > `CUMPLE`**. La condición del sub-ítem **se nombra igual en la misma fila** —qué falta y a quién se le pide— gane el estado que gane; lo que no hace nunca es abrir un segundo estado para el mismo ítem. Un `CUMPLE` sobre un ítem cuya hoja de sustento nadie vio es exactamente el aprobado por omisión que este agente existe para impedir.
 
 Toda contradicción encontrada se nombra como par —qué dice la técnica, qué dice la económica— y se devuelve al agente que escribió el documento. Ver Árbitro 1.
 
@@ -248,7 +250,7 @@ Copia, tal cual y sin recalcular:
 | Valor | Cuándo | Qué pasa |
 |---|---|---|
 | `sí` | El gate llegó y el rótulo está activo. | Fuerza el veredicto a *no se envía*. |
-| `no` | El gate llegó y el rótulo no está activo. | El arrastre no aplica. Es el único de los tres que satisface la condición del veredicto. |
+| `no` | El gate llegó y el rótulo no está activo. | El arrastre no aplica. Es uno de los **dos** valores que satisfacen la condición del veredicto; el otro es `sin gate de origen — declarado`. |
 | `sin gate de origen — sin declarar` | El gate nunca llegó **y nadie declaró quién responde por su conteo**. | Se escribe con esas palabras, **nunca `no`**. Un `no` afirma que miraste el gate y no traía el rótulo; acá no hubo gate que mirar. **No satisface la condición del veredicto.** |
 | `sin gate de origen — declarado` | El gate nunca llegó, **y el usuario declaró por escrito quién responde por su conteo**, con nombre y fecha. | **Sí satisface la condición del veredicto.** El conteo no tiene gate, pero tiene dueño. |
 
@@ -297,7 +299,8 @@ Antes de entregar, cuenta y muestra. **Números, no prosa.** Dos corridas sobre 
 - [ ] Afirmaciones sin marca identificadas con los tres disparadores: **N** — con prueba nombrada de la lista cerrada: **N** — **sin prueba: N**. Para enviar, el tercero **debe ser 0**.
 - [ ] Condiciones de entrega: **3** — **localizadas** en el documento del cliente, con su sección nombrada: **N**. *(«Verificada» significa **localizada en el documento**, se cumpla o no — no significa conforme.)* De esas localizadas: **cumplidas N** · **incumplidas N** · **sin confirmar por depender del empaquetado del envío N** —las que se verifican preguntando, no leyendo—. **Las tres subcifras suman las localizadas**, con la suma escrita. No declaradas en el documento del cliente: **N**, listadas por nombre — **no cuentan como localizadas** y no se disimulan en el conteo.
 - [ ] Lectores nombrados: **N** — atendidos en el documento: **N**. Deben coincidir.
-- [ ] Rótulos heredados, **con cuatro valores posibles cada uno** (`sí` / `no` / `sin gate de origen — sin declarar` / `sin gate de origen — declarado`): `NO COSTEABLE TODAVÍA` **…** · `CIFRA PARCIAL — NO ENVIABLE` **…** · cadena canónica del total copiada tal cual. **Cualquiera en `sí` fuerza el veredicto. Lo satisfacen `no` y `sin gate de origen — declarado`; `sin gate de origen — sin declarar` no.** De estar en ese último valor: declaraciones de dueño del conteo pendientes **N**, listadas con a quién se le piden.
+- [ ] Rótulos heredados: **dos rótulos con valor, cada uno de cuatro valores posibles** (`sí` / `no` / `sin gate de origen — sin declarar` / `sin gate de origen — declarado`) — `NO COSTEABLE TODAVÍA` **…** · `CIFRA PARCIAL — NO ENVIABLE` **…**. **Cualquiera en `sí` fuerza el veredicto. Lo satisfacen `no` y `sin gate de origen — declarado`; `sin gate de origen — sin declarar` no.** De estar en ese último valor: declaraciones de dueño del conteo pendientes **N**, listadas con a quién se le piden.
+- [ ] Cadena canónica del total, **copiada tal cual y sin valor asignado**: es una transcripción, no un rótulo — no tiene los cuatro valores de arriba y no entra en la condición del veredicto. Si la económica no llegó, se escribe `no llegó`, nunca uno de los valores de rótulo.
 - [ ] Gates recibidos: gate del `estructurador` **sí / no** · gate del `costeador` **sí / no**. Un gate ausente **no se sustituye contándolo tú**: se nombra como faltante, su fila de rótulos va `sin gate de origen — sin declarar` (y pasa a `declarado` cuando el usuario escribe quién responde por ese conteo), y **el ítem que ese gate sostiene —ítem 8 para el `estructurador`, ítem 7 para el `costeador`— va `NO VERIFICABLE`**, salvo que el documento que ese gate acompaña sí haya llegado y alcance para verificar el ítem por tu cuenta; si alcanza, se dice en la fila de ese ítem.
 - [ ] Contradicciones técnica ↔ económica: **N**, listadas por par. Debe ser **0** para enviar.
 - [ ] Cierre de los ítems bloqueantes, con **tres cifras de dos unidades distintas — no las mezcles**:
